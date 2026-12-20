@@ -11,4 +11,10 @@ function removeCustom(id){custom=custom.filter(d=>d[0]!==id);let i=data.findInde
 function drawCustom(){let el=document.getElementById('customList');el.replaceChildren();custom.forEach(d=>{let row=document.createElement('div');row.className='line';let label=document.createElement('span');label.textContent=d[1]+' — '+money(d[3]);let b=document.createElement('button');b.className='small';b.textContent='Удалить';b.onclick=()=>removeCustom(d[0]);row.append(label,b);el.append(row)})}
 save();render();
 document.querySelector('#settings select').innerHTML=cats.slice(1).map(c=>`<option>${c}</option>`).join('');try{document.querySelector('#settings input[name=telegram]').value=localStorage.getItem('motivolt_telegram')||'mxklvx'}catch(e){}drawCustom();
-</script></html>
+</script></html> <div style="text-align:center; margin:25px 0;">
+
+  <a href="https://t.me/Motivolt_orders_bot"
+
+     target="_blank"
+
+     style="display:inline-block; background:#229ED9; color:white; padding:15px 30px; border-radius:10px; text-decoration:none; font-weight:bold; font-size:18px;">
