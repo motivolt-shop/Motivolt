@@ -8,83 +8,63 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="description" content="MOTIVOLT — интернет-магазин автотоваров, автозвука и аксессуаров.">
+<meta name="description" content="MOTIVOLT — магазин автозвука, аксессуаров и автотоваров.">
 
-<title>MOTIVOLT — Автомобильный магазин</title>
+<title>MOTIVOLT — Автомагазин</title>
 
 <style>
 
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box}
 
-body{background:#101010;color:#fff;font-family:Arial,sans-serif}
+body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
 
-header{background:#080808;padding:22px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292929}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292929}
 
-.logo{font-size:29px;font-weight:900;letter-spacing:3px}
+.logo{font-size:28px;font-weight:900;letter-spacing:2px}
 
-.logo span{color:#ed2525}
+.logo span,h1 span,h2 span{color:#ed2525}
 
-header a{color:#fff;text-decoration:none}
+.telegram{color:white;background:#ed2525;padding:12px 20px;text-decoration:none;border-radius:5px;font-weight:bold}
 
-.telegram{background:#e52323;padding:12px 19px;border-radius:7px;font-weight:bold}
+.hero{text-align:center;padding:75px 20px;background:linear-gradient(120deg,#171717,#080808)}
 
-.hero{padding:75px 7%;background:linear-gradient(110deg,#171717,#090909);text-align:center}
+.hero h1{font-size:clamp(35px,7vw,65px);margin:0}
 
-.hero h1{font-size:48px;font-weight:900;margin-bottom:15px}
+.hero p{color:#aaa;font-size:17px}
 
-.hero h1 span{color:#ed2525}
+main{max-width:1100px;margin:auto;padding:45px 20px}
 
-.hero p{color:#aaa;font-size:17px;margin-bottom:28px}
+h2{text-align:center;font-size:30px}
 
-.btn{display:inline-block;background:#e52323;color:white;padding:15px 25px;border-radius:6px;text-decoration:none;font-weight:bold}
+.search{width:100%;padding:15px;background:#202020;border:1px solid #444;border-radius:6px;color:white;margin:20px 0}
 
-section{padding:45px 6%}
+.categories{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:25px}
 
-h2{font-size:28px;margin-bottom:25px}
+.categories button,.add{border:0;padding:12px 17px;border-radius:5px;cursor:pointer;font-weight:bold}
 
-h2 span{color:#ed2525}
+.categories button{background:#292929;color:white}
 
-.search{width:100%;padding:15px;background:#1b1b1b;border:1px solid #383838;color:white;border-radius:7px;margin-bottom:20px;font-size:16px}
+.categories button.active,.add{background:#ed2525;color:white}
 
-.categories{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
 
-.categories button{background:#222;color:white;border:1px solid #444;padding:11px 16px;border-radius:6px;cursor:pointer}
+.product{background:#1c1c1c;border:1px solid #303030;border-radius:8px;padding:22px}
 
-.categories button.active,.categories button:hover{background:#e52323;border-color:#e52323}
+.product-img{height:120px;background:#252525;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#ed2525;font-size:30px;font-weight:900;margin-bottom:18px}
 
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.product h3{margin:8px 0}
 
-.product{background:#1a1a1a;border:1px solid #303030;border-radius:10px;overflow:hidden;padding-bottom:18px}
+.price{font-size:21px;font-weight:bold;margin:15px 0}
 
-.product img{width:100%;height:170px;object-fit:cover;background:#292929}
+.add{width:100%;font-size:15px}
 
-.product h3{padding:15px 15px 8px;font-size:18px}
+.cart{margin-top:45px;background:#1c1c1c;padding:25px;border-radius:8px}
 
-.product p{padding:0 15px;color:#aaa;font-size:14px;min-height:35px}
+.cart-item{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #333}
 
-.price{padding:12px 15px;color:#ed2525;font-weight:bold}
+.order{display:block;text-align:center;background:#ed2525;color:white;text-decoration:none;padding:15px;border-radius:5px;font-weight:bold;margin-top:20px}
 
-.product a{display:block;text-align:center;margin:0 15px;background:#e52323;color:#fff;padding:12px;text-decoration:none;border-radius:6px;font-weight:bold}
-
-.about{background:#181818;text-align:center}
-
-.about p{color:#aaa;line-height:1.7;max-width:650px;margin:auto}
-
-footer{padding:30px;text-align:center;background:#080808;color:#888}
-
-footer a{color:#ed2525;text-decoration:none}
-
-@media(max-width:600px){
-
-.hero h1{font-size:34px}
-
-.hero{padding:55px 5%}
-
-header{padding:18px 5%}
-
-.logo{font-size:23px}
-
-}
+footer{text-align:center;padding:30px;color:#777;border-top:1px solid #292929}
 
 </style>
 
@@ -100,17 +80,15 @@ header{padding:18px 5%}
 
 </header>
 
-<div class="hero">
+<section class="hero">
 
 <h1>POWER YOUR <span>DRIVE</span></h1>
 
 <p>Автотовары. Автозвук. Аксессуары.</p>
 
-<a href="#catalog" class="btn">Смотреть каталог</a>
+</section>
 
-</div>
-
-<section id="catalog">
+<main>
 
 <h2>НАШ <span>КАТАЛОГ</span></h2>
 
@@ -118,167 +96,227 @@ header{padding:18px 5%}
 
 <div class="categories">
 
-<button class="active" onclick="filter('all',this)">Все товары</button>
+<button class="active" data-filter="all">Все товары</button>
 
-<button onclick="filter('sound',this)">Автозвук</button>
+<button data-filter="sound">Автозвук</button>
 
-<button onclick="filter('accessories',this)">Аксессуары</button>
+<button data-filter="accessories">Аксессуары</button>
 
-<button onclick="filter('parts',this)">Расходники</button>
+<button data-filter="parts">Запчасти</button>
 
 </div>
 
 <div class="products" id="products">
 
-<div class="product" data-category="sound">
+<div class="product" data-category="sound" data-name="Автомагнитола 2DIN" data-price="3990">
 
-<img src="https://images.unsplash.com/photo-1600712242805-5f78671b24da?w=600" alt="Автомобильная акустика">
+<div class="product-img">MOTIVOLT</div>
 
-<h3>Автомобильная акустика</h3>
+<h3>Автомагнитола 2DIN</h3>
 
-<p>Колонки и динамики для автомобиля</p>
+<p>Мультимедийная автомагнитола</p>
 
-<div class="price">Цена по запросу</div>
+<div class="price">3 990 ₽</div>
 
-<a href="https://t.me/mxklvx?text=Здравствуйте!%20Интересует%20автомобильная%20акустика">Заказать</a>
-
-</div>
-
-<div class="product" data-category="sound">
-
-<img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600" alt="Автозвук">
-
-<h3>Сабвуферы</h3>
-
-<p>Мощный и качественный бас</p><div class="price">Цена по запросу</div>
-
-<a href="https://t.me/mxklvx?text=Здравствуйте!%20Интересует%20сабвуфер">Заказать</a>
+<button class="add">В корзину</button>
 
 </div>
 
-<div class="product" data-category="accessories">
+<div class="product" data-category="sound" data-name="Сабвуфер 12 дюймов" data-price="5990">
 
-<img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600" alt="Автомобиль">
+<div class="product-img">BASS</div>
 
-<h3>Автоаксессуары</h3>
+<h3>Сабвуфер 12″</h3>
 
-<p>Полезные товары для автомобиля</p>
+<p>Мощный автомобильный бас</p>
 
-<div class="price">Цена по запросу</div>
+<div class="price">5 990 ₽</div>
 
-<a href="https://t.me/mxklvx?text=Здравствуйте!%20Интересуют%20автоаксессуары">Заказать</a>
-
-</div>
-
-<div class="product" data-category="accessories">
-
-<img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600" alt="Автомобильные аксессуары">
-
-<h3>Стиль автомобиля</h3>
-
-<p>Товары для внешнего вида автомобиля</p>
-
-<div class="price">Цена по запросу</div>
-
-<a href="https://t.me/mxklvx?text=Здравствуйте!%20Интересуют%20товары%20для%20стайлинга">Заказать</a>
+<button class="add">В корзину</button>
 
 </div>
 
-<div class="product" data-category="parts">
+<div class="product" data-category="sound" data-name="Колонки 16 см" data-price="2490">
 
-<img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=600" alt="Автозапчасти">
+<div class="product-img">SOUND</div>
 
-<h3>Автозапчасти</h3>
+<h3>Колонки 16 см</h3>
 
-<p>Запчасти и комплектующие</p>
+<p>Автомобильная акустика</p>
 
-<div class="price">Цена по запросу</div>
+<div class="price">2 490 ₽</div>
 
-<a href="https://t.me/mxklvx?text=Здравствуйте!%20Интересуют%20автозапчасти">Заказать</a>
-
-</div>
-
-<div class="product" data-category="parts">
-
-<img src="https://images.unsplash.com/photo-1635784063389-8e8a2d47c9f5?w=600" alt="Автомобильные расходники">
-
-<h3>Масла и фильтры</h3>
-
-<p>Расходные материалы для автомобиля</p>
-
-<div class="price">Цена по запросу</div>
-
-<a href="https://t.me/mxklvx?text=Здравствуйте!%20Интересуют%20масла%20и%20фильтры">Заказать</a>
+<button class="add">В корзину</button>
 
 </div>
 
+<div class="product" data-category="accessories" data-name="LED лампы" data-price="1290">
+
+<div class="product-img">LED</div>
+
+<h3>LED-лампы</h3>
+
+<p>Автомобильное освещение</p><div class="price">1 290 ₽</div>
+
+<button class="add">В корзину</button>
+
 </div>
+
+<div class="product" data-category="accessories" data-name="Автокомпрессор" data-price="1790">
+
+<div class="product-img">AUTO</div>
+
+<h3>Автокомпрессор</h3>
+
+<p>Компрессор для шин</p>
+
+<div class="price">1 790 ₽</div>
+
+<button class="add">В корзину</button>
+
+</div>
+
+<div class="product" data-category="parts" data-name="Масляный фильтр" data-price="450">
+
+<div class="product-img">PARTS</div>
+
+<h3>Масляный фильтр</h3>
+
+<p>Расходные материалы</p>
+
+<div class="price">450 ₽</div>
+
+<button class="add">В корзину</button>
+
+</div>
+
+</div>
+
+<section class="cart">
+
+<h2>ВАША <span>КОРЗИНА</span></h2>
+
+<div id="cartItems">Корзина пока пустая</div>
+
+<h3 id="total">Итого: 0 ₽</h3>
+
+<a class="order" id="order" href="https://t.me/mxklvx">Оформить заказ в Telegram</a>
 
 </section>
 
-<section class="about">
-
-<h2>ПОЧЕМУ <span>MOTIVOLT?</span></h2>
-
-<p>
-
-MOTIVOLT — магазин автомобильных товаров.
-
-Наша цель — сделать покупку автотоваров простой и удобной.
-
-Выбирайте интересующие товары и связывайтесь с нами для уточнения цены и наличия.
-
-</p>
-
-<br>
-
-<a class="btn" href="https://t.me/mxklvx">Написать нам</a>
-
-</section>
+</main>
 
 <footer>
 
-<div class="logo">MOTI<span>VOLT</span></div>
-
-<br>
-
-<p>Автомобильный интернет-магазин</p>
-
-<br>
-
-<a href="https://t.me/mxklvx">@mxklvx</a>
-
-<p style="margin-top:15px">© 2026 MOTIVOLT</p>
+© 2026 MOTIVOLT. Все права защищены.
 
 </footer>
 
 <script>
 
-function filter(category,button){
+let cart=[];
+
+function renderCart(){
+
+const box=document.getElementById('cartItems');
+
+const total=document.getElementById('total');
+
+if(!cart.length){
+
+box.textContent='Корзина пока пустая';
+
+}else{
+
+box.innerHTML=cart.map((item,i)=>`
+
+<div class="cart-item">
+
+<span>${item.name} × ${item.qty}</span>
+
+<span>${(item.price*item.qty).toLocaleString('ru-RU')} ₽
+
+<button onclick="removeItem(${i})">✕</button></span>
+
+</div>`).join('');
+
+}
+
+let sum=cart.reduce((s,item)=>s+item.price*item.qty,0);
+
+total.textContent='Итого: '+sum.toLocaleString('ru-RU')+' ₽';
+
+let message='Здравствуйте! Хочу заказать:\n'+cart.map(x=>x.name+' × '+x.qty).join('\n')+'\nИтого: '+sum+' ₽';
+
+document.getElementById('order').href='https://t.me/mxklvx?text='+encodeURIComponent(message);
+
+}
+
+function removeItem(i){
+
+cart.splice(i,1);
+
+renderCart();
+
+}
+
+document.querySelectorAll('.add').forEach(button=>{
+
+button.addEventListener('click',()=>{
+
+let p=button.closest('.product');
+
+let name=p.dataset.name;
+
+let item=cart.find(x=>x.name===name);
+
+if(item)item.qty++;
+
+else cart.push({name,price:Number(p.dataset.price),qty:1});
+
+renderCart();
+
+button.textContent='Добавлено ✓';
+
+setTimeout(()=>button.textContent='В корзину',1000);
+
+});
+
+});
+
+document.getElementById('search').addEventListener('input',e=>{
+
+let value=e.target.value.toLowerCase();
+
+document.querySelectorAll('.product').forEach(p=>{
+
+p.style.display=p.dataset.name.toLowerCase().includes(value)?'block':'none';
+
+});
+
+});
+
+document.querySelectorAll('.categories button').forEach(button=>{
+
+button.addEventListener('click',()=>{
 
 document.querySelectorAll('.categories button').forEach(b=>b.classList.remove('active'));
 
 button.classList.add('active');
 
-document.querySelectorAll('.product').forEach(item=>{
+let filter=button.dataset.filter;
 
-item.style.display=(category==='all'||item.dataset.category===category)?'block':'none';
+document.querySelectorAll('.product').forEach(p=>{
+
+p.style.display=filter==='all'||p.dataset.category===filter?'block':'none';
+
+});
 
 });
 
-}
-
-document.getElementById('search').addEventListener('input',function(){
-
-let value=this.value.toLowerCase();
-
-document.querySelectorAll('.product').forEach(item=>{
-
-item.style.display=item.innerText.toLowerCase().includes(value)?'block':'none';
-
 });
-f
-});
+
+renderCart();
 
 </script>
 
